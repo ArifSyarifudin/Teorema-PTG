@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animasi Pembuktian Teorema Pythagoras</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #1a2a6c 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .animation-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 30px 0;
+            justify-content: center;
+        }
+        
+        .proof-description {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .proof-description h2 {
+            color: #ffcc00;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .animation-area {
+            flex: 1;
+            min-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .diagram-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            margin: 20px auto;
+        }
+        
+        .large-square {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            top: 100px;
+            left: 100px;
+            border: 3px solid white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .triangle {
+            position: absolute;
+            border: 2px solid white;
+            transition: all 1.5s ease;
+        }
+        
+        .triangle-1 {
+            width: 0;
+            height: 0;
+            border-bottom: 160px solid transparent;
+            border-right: 120px solid rgba(255, 105, 180, 0.7);
+            top: 300px;
+            left: 100px;
+        }
+        
+        .triangle-2 {
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-top: 120px solid rgba(50, 205, 50, 0.7);
+            top: 300px;
+            left: 340px;
+        }
+        
+        .triangle-3 {
+            width: 0;
+            height: 0;
+            border-right: 160px solid transparent;
+            border-bottom: 120px solid rgba(65, 105, 225, 0.7);
+            top: 100px;
+            left: 340px;
+        }
+        
+        .triangle-4 {
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-top: 120px solid rgba(255, 215, 0, 0.7);
+            top: 100px;
+            left: 100px;
+        }
+        
+        .square-a {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 105, 180, 0.7);
+            top: 460px;
+            left: 100px;
+            transition: all 1.5s ease;
+            border: 2px solid white;
+        }
+        
+        .square-b {
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            background: rgba(50, 205, 50, 0.7);
+            top: 460px;
+            left: 220px;
+            transition: all 1.5s ease;
+            border: 2px solid white;
+        }
+        
+        .square-c {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(65, 105, 225, 0.7);
+            top: 300px;
+            left: 100px;
+            transition: all 1.5s ease;
+            border: 2px solid white;
+        }
+        
+        .label {
+            position: absolute;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+            text-shadow: 0 0 5px rgba(0,0,0,0.8);
+            transition: all 1.5s ease;
+        }
+        
+        .label-a { top: 480px; left: 150px; }
+        .label-b { top: 480px; left: 290px; }
+        .label-c { top: 390px; left: 190px; }
+        
+        .controls {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            margin: 0 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: white;
+            color: #1a2a6c;
+            transform: translateY(-3px);
+        }
+        
+        .step-indicator {
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2rem;
+            height: 30px;
+        }
+        
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Animation classes */
+        .animate-triangle-1 { top: 100px !important; left: 100px !important; }
+        .animate-triangle-2 { top: 100px !important; left: 340px !important; }
+        .animate-triangle-3 { top: 340px !important; left: 340px !important; }
+        .animate-triangle-4 { top: 340px !important; left: 100px !important; }
+        
+        .animate-square-a { top: 340px !important; left: 100px !important; }
+        .animate-square-b { top: 100px !important; left: 340px !important; }
+        .animate-square-c { top: 180px !important; left: 180px !important; transform: rotate(36.87deg) !important; }
+        
+        .animate-label-a { top: 390px !important; left: 150px !important; }
+        .animate-label-b { top: 180px !important; left: 410px !important; }
+        .animate-label-c { top: 270px !important; left: 250px !important; transform: rotate(36.87deg) !important; }
+        
+        .highlight {
+            box-shadow: 0 0 20px currentColor !important;
+        }
+        
+        @media (max-width: 768px) {
+            .diagram-container {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .large-square {
+                width: 200px;
+                height: 200px;
+                top: 50px;
+                left: 50px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Animasi Pembuktian Teorema Pythagoras</h1>
+            <p class="subtitle">Animasi interaktif dengan gerakan yang menunjukkan pembuktian visual dari rumus a² + b² = c²</p>
+        </header>
+        
+        <div class="animation-container">
+            <div class="proof-description">
+                <h2>Pembuktian Geometris dengan Animasi</h2>
+                <p>Animasi ini menunjukkan pembuktian visual dari Teorema Pythagoras melalui manipulasi geometris. Perhatikan bagaimana:</p>
+                
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li>Empat segitiga siku-siku dengan sisi a=120px, b=160px, dan c=200px disusun</li>
+                    <li>Luas persegi pada sisi a (120² = 14400) dan sisi b (160² = 25600)</li>
+                    <li>Jumlah luasnya sama dengan luas persegi pada sisi c (200² = 40000)</li>
+                </ul>
+                
+                <div class="formula">
+                    a² + b² = c²
+                </div>
+                
+                <p>Animasi ini membuktikan bahwa luas total dari dua persegi kecil sama dengan luas persegi besar.</p>
+            </div>
+            
+            <div class="animation-area">
+                <div class="diagram-container">
+                    <div class="large-square"></div>
+                    
+                    <div class="triangle triangle-1" id="triangle1"></div>
+                    <div class="triangle triangle-2" id="triangle2"></div>
+                    <div class="triangle triangle-3" id="triangle3"></div>
+                    <div class="triangle triangle-4" id="triangle4"></div>
+                    
+                    <div class="square-a" id="squareA"></div>
+                    <div class="square-b" id="squareB"></div>
+                    <div class="square-c" id="squareC"></div>
+                    
+                    <div class="label label-a" id="labelA">a²</div>
+                    <div class="label label-b" id="labelB">b²</div>
+                    <div class="label label-c" id="labelC">c²</div>
+                </div>
+                
+                <div class="step-indicator" id="stepIndicator">
+                    Siapkan animasi pembuktian...
+                </div>
+                
+                <div class="controls">
+                    <button class="btn" id="startBtn">Mulai Animasi</button>
+                    <button class="btn" id="resetBtn">Ulangi</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Pembelajaran Matematika Interaktif | Pembuktian Teorema Pythagoras | © 2023</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startBtn = document.getElementById('startBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const stepIndicator = document.getElementById('stepIndicator');
+            const triangle1 = document.getElementById('triangle1');
+            const triangle2 = document.getElementById('triangle2');
+            const triangle3 = document.getElementById('triangle3');
+            const triangle4 = document.getElementById('triangle4');
+            const squareA = document.getElementById('squareA');
+            const squareB = document.getElementById('squareB');
+            const squareC = document.getElementById('squareC');
+            const labelA = document.getElementById('labelA');
+            const labelB = document.getElementById('labelB');
+            const labelC = document.getElementById('labelC');
+            
+            function resetAnimation() {
+                // Reset all elements to initial positions
+                triangle1.className = 'triangle triangle-1';
+                triangle2.className = 'triangle triangle-2';
+                triangle3.className = 'triangle triangle-3';
+                triangle4.className = 'triangle triangle-4';
+                
+                squareA.className = 'square-a';
+                squareB.className = 'square-b';
+                squareC.className = 'square-c';
+                
+                labelA.className = 'label label-a';
+                labelB.className = 'label label-b';
+                labelC.className = 'label label-c';
+                
+                stepIndicator.textContent = "Siapkan animasi pembuktian...";
+            }
+            
+            function runAnimation() {
+                resetAnimation();
+                
+                // Step 1: Show triangles
+                setTimeout(() => {
+                    stepIndicator.textContent = "Memulai pembuktian geometris...";
+                }, 500);
+                
+                // Step 2: Move triangles to form the large square
+                setTimeout(() => {
+                    stepIndicator.textContent = "Menyusun 4 segitiga siku-siku";
+                    triangle1.classList.add('animate-triangle-1');
+                    triangle2.classList.add('animate-triangle-2');
+                    triangle3.classList.add('animate-triangle-3');
+                    triangle4.classList.add('animate-triangle-4');
+                }, 1500);
+                
+                // Step 3: Show squares a and b
+                setTimeout(() => {
+                    stepIndicator.textContent = "Menampilkan persegi pada sisi a dan b";
+                    squareA.classList.add('animate-square-a');
+                    squareB.classList.add('animate-square-b');
+                    labelA.classList.add('animate-label-a');
+                    labelB.classList.add('animate-label-b');
+                }, 3500);
+                
+                // Step 4: Show square c
+                setTimeout(() => {
+                    stepIndicator.textContent = "Menampilkan persegi pada sisi c";
+                    squareC.classList.add('animate-square-c');
+                    labelC.classList.add('animate-label-c');
+                }, 5500);
+                
+                // Step 5: Highlight all elements and show final equation
+                setTimeout(() => {
+                    stepIndicator.textContent = "Menunjukkan kesetaraan: a² + b² = c²";
+                    squareA.classList.add('highlight');
+                    squareB.classList.add('highlight');
+                    squareC.classList.add('highlight');
+                    squareA.style.color = '#ff69b4';
+                    squareB.style.color = '#32cd32';
+                    squareC.style.color = '#4169e1';
+                }, 7500);
+                
+                // Final step
+                setTimeout(() => {
+                    stepIndicator.textContent = "Pembuktian selesai! a² + b² = c²";
+                }, 9500);
+            }
+            
+            startBtn.addEventListener('click', function() {
+                runAnimation();
+            });
+            
+            resetBtn.addEventListener('click', function() {
+                resetAnimation();
+            });
+        });
+    </script>
+</body>
+</html>
